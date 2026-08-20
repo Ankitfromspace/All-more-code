@@ -1,0 +1,4 @@
+SELECT e.name , e.salary,avg.avg_salary,ABS(e.salary - avg.avg_salary) AS diff_from_avg
+FROM employees e
+JOIN (SELECT department , AVG(salary) AS avg_salary FROM employees
+GROUP BY department) avg ON e.department = avg.department
